@@ -1,0 +1,55 @@
+
+import java.util.Scanner;
+
+public class ElectricityBillingManagementSystem {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("===== ELECTRICITY BILLING SYSTEM =====");
+
+        System.out.print("Enter Customer ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Customer Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Units Consumed: ");
+        int units = sc.nextInt();
+
+        if (units < 0) {
+            System.out.println("Invalid Units!");
+            sc.close();
+            return;
+        }
+
+        double bill = 0;
+
+        if (units <= 100) {
+            bill = units * 1.50;
+        } else if (units <= 200) {
+            bill = (100 * 1.50) + (units - 100) * 2.50;
+        } else if (units <= 300) {
+            bill = (100 * 1.50) + (100 * 2.50)
+                    + (units - 200) * 4.00;
+        } else {
+            bill = (100 * 1.50) + (100 * 2.50)
+                    + (100 * 4.00) + (units - 300) * 5.00;
+        }
+
+        double fixedCharge = 50;
+        double totalBill = bill + fixedCharge;
+
+        System.out.println("\n===== CUSTOMER BILL =====");
+        System.out.println("Customer ID: " + id);
+        System.out.println("Customer Name: " + name);
+        System.out.println("Units Consumed: " + units);
+        System.out.println("Energy Charges: Rs." + bill);
+        System.out.println("Fixed Charges: Rs." + fixedCharge);
+        System.out.println("Total Bill: Rs." + totalBill);
+
+        sc.close();
+    }
+}
